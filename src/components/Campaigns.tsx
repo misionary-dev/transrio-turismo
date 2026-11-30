@@ -4,8 +4,9 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  activeCampaignKey,
   campaignsFromKey,
+  isHolidayCampaignActive,
+  resolveClientCampaignKey,
   type Campaign,
 } from "@/lib/campaigns";
 import { media } from "@/lib/media";
@@ -14,12 +15,13 @@ const noopSubscribe = () => () => {};
 
 /**
  * `serverKey` puede venir de HTML prerenderizado en build; en el cliente se
- * recalcula con la fecha real para que ninguna campaña se vea fuera de su ventana.
+ * recalcula con la fecha real (y opcionalmente `?campaign=`) para que ninguna
+ * campaña se vea fuera de su ventana.
  */
 function useActiveCampaigns(serverKey: string) {
   const key = useSyncExternalStore(
     noopSubscribe,
-    () => activeCampaignKey(),
+    () => resolveClientCampaignKey(),
     () => serverKey,
   );
   return campaignsFromKey(key);
@@ -162,5 +164,50 @@ export function CampaignBackdrop({ active }: { active: string }) {
           `linear-gradient(rgba(${tint},0.08), rgba(${tint},0.08))`,
       }}
     />
+  );
+}
+
+const HERO_SPARKLES = [
+  { left: "10%", top: "18%", size: 5, delay: "0s", duration: "4.4s", gold: true },
+  { left: "22%", top: "30%", size: 4, delay: "0.9s", duration: "5.2s", gold: false },
+  { left: "34%", top: "14%", size: 6, delay: "1.6s", duration: "4.8s", gold: true },
+  { left: "48%", top: "22%", size: 4, delay: "0.4s", duration: "5.5s", gold: false },
+  { left: "63%", top: "16%", size: 5, delay: "2.1s", duration: "4.6s", gold: true },
+  { left: "76%", top: "28%", size: 4, delay: "1.1s", duration: "5.1s", gold: false },
+  { left: "88%", top: "19%", size: 6, delay: "0.6s", duration: "4.9s", gold: true },
+  { left: "16%", top: "68%", size: 4, delay: "1.8s", duration: "5.3s", gold: false },
+  { left: "82%", top: "64%", size: 5, delay: "0.3s", duration: "4.7s", gold: true },
+  { left: "92%", top: "48%", size: 4, delay: "1.4s", duration: "5.4s", gold: false },
+];
+
+/** Destellos CSS livianos dentro del hero durante Navidad y Año Nuevo. */
+export function CampaignHeroAtmosphere({ active }: { active: string }) {
+  const campaigns = useActiveCampaigns(active);
+  if (!isHolidayCampaignActive(campaigns)) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[3] overflow-hidden [contain:layout_style_paint]"
+    >
+      {HERO_SPARKLES.map((dot, idx) => (
+        <span
+          key={idx}
+          className="tr-holiday-sparkle absolute rounded-full"
+          style={{
+            left: dot.left,
+            top: dot.top,
+            width: `${dot.size}px`,
+            height: `${dot.size}px`,
+            backgroundColor: dot.gold ? "#f5c518" : "#ffffff",
+            boxShadow: dot.gold
+              ? "0 0 10px rgba(245, 197, 24, 0.7)"
+              : "0 0 8px rgba(255, 255, 255, 0.65)",
+            animationDelay: dot.delay,
+            animationDuration: dot.duration,
+          }}
+        />
+      ))}
+    </div>
   );
 }

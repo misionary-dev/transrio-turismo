@@ -94,24 +94,24 @@ export const CAMPAIGNS: Campaign[] = [
   },
   {
     id: "navidad-2026",
-    start: "2026-12-07T00:00:00-03:00",
+    start: "2026-12-02T00:00:00-03:00",
     end: "2026-12-26T00:00:00-03:00",
-    label: "Felices fiestas · Esta Navidad regalá un viaje",
+    label: "Felices fiestas · Paquetes y salidas especiales Transrío",
     title: "Navidad 2026",
     color: "#b91c1c",
     icon: Gift,
-    href: wa("Quiero regalar un viaje esta Navidad."),
+    href: "/paquetes",
     tint: "250,204,21",
   },
   {
     id: "anio-nuevo-reyes-2027",
     start: "2026-12-26T00:00:00-03:00",
     end: "2027-01-07T00:00:00-03:00",
-    label: "¡Feliz 2027! · Que los Reyes te traigan un viaje",
+    label: "¡Feliz 2027! · Viajes y salidas especiales de fin de año",
     title: "Año Nuevo y Reyes",
     color: "#ca8a04",
     icon: Sparkles,
-    href: wa("Quiero arrancar el 2027 con un viaje."),
+    href: "/paquetes",
   },
   {
     id: "verano-2027",
@@ -187,13 +187,76 @@ export const CAMPAIGNS: Campaign[] = [
   },
 ];
 
+export const HOLIDAY_CAMPAIGN_IDS = new Set([
+  "navidad-2026",
+  "anio-nuevo-reyes-2027",
+]);
+
+export type HolidayOverride = "auto" | "off" | "navidad" | "anio-nuevo";
+
+export function normalizeHolidayOverride(raw?: string | null): HolidayOverride {
+  const value = raw?.trim().toLowerCase();
+  if (!value || value === "auto") return "auto";
+  if (value === "off" || value === "false" || value === "0" || value === "none") {
+    return "off";
+  }
+  if (
+    value === "on" ||
+    value === "true" ||
+    value === "1" ||
+    value === "navidad" ||
+    value === "navidad-2026"
+  ) {
+    return "navidad";
+  }
+  if (
+    value === "anio-nuevo" ||
+    value === "anio-nuevo-reyes-2027" ||
+    value === "reyes"
+  ) {
+    return "anio-nuevo";
+  }
+  return "auto";
+}
+
+function applyHolidayOverride(ids: Set<string>, override: HolidayOverride) {
+  if (override === "auto") return ids;
+  for (const id of HOLIDAY_CAMPAIGN_IDS) ids.delete(id);
+  if (override === "navidad") ids.add("navidad-2026");
+  if (override === "anio-nuevo") ids.add("anio-nuevo-reyes-2027");
+  return ids;
+}
+
 /** IDs activos unidos por coma: string estable para comparar snapshots. */
-export function activeCampaignKey(now = Date.now()) {
-  return CAMPAIGNS.filter(
-    (c) => now >= Date.parse(c.start) && now < Date.parse(c.end),
-  )
+export function activeCampaignKey(
+  now = Date.now(),
+  envOverride = process.env.NEXT_PUBLIC_HOLIDAY_CAMPAIGN,
+) {
+  const ids = new Set(
+    CAMPAIGNS.filter(
+      (c) => now >= Date.parse(c.start) && now < Date.parse(c.end),
+    ).map((c) => c.id),
+  );
+  applyHolidayOverride(ids, normalizeHolidayOverride(envOverride));
+  return CAMPAIGNS.filter((c) => ids.has(c.id))
     .map((c) => c.id)
     .join(",");
+}
+
+export function resolveClientCampaignKey(
+  now = Date.now(),
+  search = typeof window !== "undefined" ? window.location.search : "",
+) {
+  const param = search ? new URLSearchParams(search).get("campaign") : null;
+  const override = normalizeHolidayOverride(param);
+  if (override !== "auto") {
+    return activeCampaignKey(now, override);
+  }
+  return activeCampaignKey(now);
+}
+
+export function isHolidayCampaignActive(campaigns: Campaign[]) {
+  return campaigns.some((c) => HOLIDAY_CAMPAIGN_IDS.has(c.id));
 }
 
 export function campaignsFromKey(key: string) {
