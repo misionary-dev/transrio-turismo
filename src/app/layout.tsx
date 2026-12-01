@@ -4,6 +4,7 @@ import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { DecorativosNavidad } from "@/components/navidad/DecorativosNavidad";
 import { activeCampaignKey } from "@/lib/campaigns";
 import { TRAVEL_AGENCY_JSON_LD } from "@/lib/seo";
 import {
@@ -65,6 +66,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Revalidación ISR cada 5 min para cambiar de fase festiva sin redeploy.
+export const revalidate = 300;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -83,6 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader campaigns={activeCampaignKey()} />
         {children}
         <SiteFooter />
+        <DecorativosNavidad />
       </body>
     </html>
   );
