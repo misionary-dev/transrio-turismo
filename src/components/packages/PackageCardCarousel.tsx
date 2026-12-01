@@ -42,7 +42,7 @@ export function PackageCardCarousel({
 
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-black/5 bg-white text-brand-black shadow-md transition duration-300 hover:shadow-xl">
-      <div className="relative h-64 bg-brand-black-light">
+      <div className="navidad-card-foto relative h-64 bg-brand-black-light">
         <PackageCardGallerySlot
           images={images}
           title={title}

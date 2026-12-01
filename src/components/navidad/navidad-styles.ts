@@ -139,10 +139,68 @@ export const NAVIDAD_CSS = `
   display: none;
 }
 
+.navidad-card-foto {
+  position: relative;
+}
+
+.navidad-card-foto::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44'%3E%3Cpath d='M0 4Q50 34 100 4T200 4' fill='none' stroke='%23dc1822' stroke-width='3'/%3E%3Cpath d='M0 4Q50 34 100 4T200 4' fill='none' stroke='%23fff3c4' stroke-width='1' opacity='.8'/%3E%3Cg stroke='%23dc1822' stroke-width='1'%3E%3Cg transform='translate(22 13)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23f5c518'/%3E%3C/g%3E%3Cg transform='translate(50 19)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23fff3c4'/%3E%3C/g%3E%3Cg transform='translate(78 13)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23f5c518'/%3E%3C/g%3E%3Cg transform='translate(122 13)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23fff3c4'/%3E%3C/g%3E%3Cg transform='translate(150 19)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23f5c518'/%3E%3C/g%3E%3Cg transform='translate(178 13)'%3E%3Crect x='-2.5' y='-1' width='5' height='4' rx='1' fill='%23dc1822'/%3E%3Cellipse cy='9' rx='4.6' ry='6.6' fill='%23fff3c4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/155px 34px repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.navidad-card-foto::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 50px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44'%3E%3Cg opacity='.6'%3E%3Ccircle cx='22' cy='22' r='11' fill='%23f5c518'/%3E%3Ccircle cx='50' cy='28' r='11' fill='%23fff3c4'/%3E%3Ccircle cx='78' cy='22' r='11' fill='%23f5c518'/%3E%3Ccircle cx='122' cy='22' r='11' fill='%23fff3c4'/%3E%3Ccircle cx='150' cy='28' r='11' fill='%23f5c518'/%3E%3Ccircle cx='178' cy='22' r='11' fill='%23fff3c4'/%3E%3C/g%3E%3C/svg%3E") 0 0/155px 34px repeat-x,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent);
+  animation: tr-navidad-guirnalda-titila 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes tr-navidad-guirnalda-titila {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .navidad-card-foto::before {
+    background-size: 127px 28px;
+    height: 28px;
+  }
+
+  .navidad-card-foto::after {
+    background-size: 127px 28px, auto;
+    height: 41px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tr-navidad-flake {
     animation: none !important;
     display: none;
+  }
+
+  .navidad-card-foto::after {
+    animation: none;
+    opacity: 0.75;
   }
 }
 `;
