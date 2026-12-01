@@ -47,11 +47,20 @@ const COUNTDOWN_SCRIPT = `(function(){
   var mEl = el.querySelector('[data-unit="m"]');
   var sEl = el.querySelector('[data-unit="s"]');
   var dEl = el.querySelector('[data-unit="d"]');
+  var labelEl = el.querySelector('.tr-navidad-label');
+  var digitsEl = el.querySelector('.tr-navidad-digits');
+  var greetingEl = el.querySelector('.tr-navidad-greeting');
   function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function showGreeting(){
+    el.setAttribute('data-finished', 'true');
+    if (labelEl) labelEl.hidden = true;
+    if (digitsEl) digitsEl.hidden = true;
+    if (greetingEl) greetingEl.hidden = false;
+  }
   function render(){
     var diff = target - (Date.now() + offset);
     if (diff <= 0) {
-      el.innerHTML = '<span class="tr-navidad-dot" aria-hidden="true"></span><span class="tr-navidad-greeting">Feliz 2027</span>';
+      showGreeting();
       return false;
     }
     var total = Math.floor(diff / 1000);
@@ -150,24 +159,50 @@ export function DecorativosNavidad() {
             data-target={TARGET_2027_MS}
             data-offset={state.offsetMs}
             aria-live="off"
+            suppressHydrationWarning
           >
             <span className="tr-navidad-dot" aria-hidden="true" />
-            <span className="tr-navidad-label">Año Nuevo</span>
-            <span className="tr-navidad-digits">
+            <span className="tr-navidad-label" suppressHydrationWarning>
+              Año Nuevo
+            </span>
+            <span className="tr-navidad-digits" suppressHydrationWarning>
               {parts.days !== "00" ? (
-                <span className="tr-navidad-unit" data-unit="d">
-                  {parts.days}d
+                <span
+                  className="tr-navidad-unit"
+                  data-unit="d"
+                  suppressHydrationWarning
+                >
+                  {`${parts.days}d`}
                 </span>
               ) : null}
-              <span className="tr-navidad-unit" data-unit="h">
-                {parts.hours}h
+              <span
+                className="tr-navidad-unit"
+                data-unit="h"
+                suppressHydrationWarning
+              >
+                {`${parts.hours}h`}
               </span>
-              <span className="tr-navidad-unit" data-unit="m">
-                {parts.minutes}m
+              <span
+                className="tr-navidad-unit"
+                data-unit="m"
+                suppressHydrationWarning
+              >
+                {`${parts.minutes}m`}
               </span>
-              <span className="tr-navidad-unit" data-unit="s">
-                {parts.seconds}s
+              <span
+                className="tr-navidad-unit"
+                data-unit="s"
+                suppressHydrationWarning
+              >
+                {`${parts.seconds}s`}
               </span>
+            </span>
+            <span
+              className="tr-navidad-greeting"
+              hidden
+              suppressHydrationWarning
+            >
+              Feliz 2027
             </span>
           </div>
           <script dangerouslySetInnerHTML={{ __html: COUNTDOWN_SCRIPT }} />

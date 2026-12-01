@@ -132,6 +132,10 @@ export const NAVIDAD_CSS = `
   letter-spacing: 0.02em;
 }
 
+.tr-navidad-badge [hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tr-navidad-flake {
     animation: none !important;
