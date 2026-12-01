@@ -114,7 +114,7 @@ function CornerAccent({ side }: { side: "left" | "right" }) {
   );
 }
 
-export function DecorativosNavidad() {
+export function NavidadBadge() {
   const state = getNavidadState();
   if (state.phase === "off") {
     return null;
@@ -124,6 +124,93 @@ export function DecorativosNavidad() {
     state.phase === "contador"
       ? formatCountdownParts(state.remainingMs)
       : null;
+
+  if (state.phase === "navidad") {
+    return (
+      <div className="tr-navidad-badge">
+        <span className="tr-navidad-dot" aria-hidden="true" />
+        <span className="tr-navidad-greeting">Felices Fiestas</span>
+      </div>
+    );
+  }
+
+  if (state.phase === "contador" && parts) {
+    return (
+      <>
+        <div
+          className="tr-navidad-badge"
+          data-navidad-countdown=""
+          data-target={TARGET_2027_MS}
+          data-offset={state.offsetMs}
+          aria-live="off"
+          suppressHydrationWarning
+        >
+          <span className="tr-navidad-dot" aria-hidden="true" />
+          <span className="tr-navidad-label" suppressHydrationWarning>
+            Año Nuevo
+          </span>
+          <span className="tr-navidad-digits" suppressHydrationWarning>
+            {parts.days !== "00" ? (
+              <span
+                className="tr-navidad-unit"
+                data-unit="d"
+                suppressHydrationWarning
+              >
+                {`${parts.days}d`}
+              </span>
+            ) : null}
+            <span
+              className="tr-navidad-unit"
+              data-unit="h"
+              suppressHydrationWarning
+            >
+              {`${parts.hours}h`}
+            </span>
+            <span
+              className="tr-navidad-unit"
+              data-unit="m"
+              suppressHydrationWarning
+            >
+              {`${parts.minutes}m`}
+            </span>
+            <span
+              className="tr-navidad-unit"
+              data-unit="s"
+              suppressHydrationWarning
+            >
+              {`${parts.seconds}s`}
+            </span>
+          </span>
+          <span
+            className="tr-navidad-greeting"
+            hidden
+            suppressHydrationWarning
+          >
+            Feliz 2027
+          </span>
+        </div>
+        <script dangerouslySetInnerHTML={{ __html: COUNTDOWN_SCRIPT }} />
+      </>
+    );
+  }
+
+  if (state.phase === "anio-nuevo") {
+    return (
+      <div className="tr-navidad-badge">
+        <span className="tr-navidad-dot" aria-hidden="true" />
+        <span className="tr-navidad-greeting">Feliz 2027</span>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+export function DecorativosNavidad() {
+  const state = getNavidadState();
+  if (state.phase === "off") {
+    return null;
+  }
 
   return (
     <>
@@ -150,71 +237,6 @@ export function DecorativosNavidad() {
           />
         ))}
       </div>
-
-      {state.phase === "contador" && parts ? (
-        <>
-          <div
-            className="tr-navidad-badge"
-            data-navidad-countdown=""
-            data-target={TARGET_2027_MS}
-            data-offset={state.offsetMs}
-            aria-live="off"
-            suppressHydrationWarning
-          >
-            <span className="tr-navidad-dot" aria-hidden="true" />
-            <span className="tr-navidad-label" suppressHydrationWarning>
-              Año Nuevo
-            </span>
-            <span className="tr-navidad-digits" suppressHydrationWarning>
-              {parts.days !== "00" ? (
-                <span
-                  className="tr-navidad-unit"
-                  data-unit="d"
-                  suppressHydrationWarning
-                >
-                  {`${parts.days}d`}
-                </span>
-              ) : null}
-              <span
-                className="tr-navidad-unit"
-                data-unit="h"
-                suppressHydrationWarning
-              >
-                {`${parts.hours}h`}
-              </span>
-              <span
-                className="tr-navidad-unit"
-                data-unit="m"
-                suppressHydrationWarning
-              >
-                {`${parts.minutes}m`}
-              </span>
-              <span
-                className="tr-navidad-unit"
-                data-unit="s"
-                suppressHydrationWarning
-              >
-                {`${parts.seconds}s`}
-              </span>
-            </span>
-            <span
-              className="tr-navidad-greeting"
-              hidden
-              suppressHydrationWarning
-            >
-              Feliz 2027
-            </span>
-          </div>
-          <script dangerouslySetInnerHTML={{ __html: COUNTDOWN_SCRIPT }} />
-        </>
-      ) : null}
-
-      {state.phase === "anio-nuevo" ? (
-        <div className="tr-navidad-badge">
-          <span className="tr-navidad-dot" aria-hidden="true" />
-          <span className="tr-navidad-greeting">Feliz 2027</span>
-        </div>
-      ) : null}
     </>
   );
 }

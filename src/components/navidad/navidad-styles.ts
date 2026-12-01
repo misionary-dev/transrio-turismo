@@ -68,16 +68,18 @@ export const NAVIDAD_CSS = `
 }
 
 .tr-navidad-badge {
-  position: fixed;
-  left: 0.75rem;
-  bottom: 0.75rem;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 40;
   pointer-events: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  max-width: calc(100vw - 5.5rem);
-  padding: 0.45rem 0.85rem;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.3125rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid rgba(245, 197, 24, 0.42);
   background: rgba(23, 27, 30, 0.88);
@@ -85,14 +87,15 @@ export const NAVIDAD_CSS = `
   font-size: 0.75rem;
   line-height: 1.2;
   letter-spacing: 0.01em;
+  white-space: nowrap;
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 768px) {
   .tr-navidad-badge {
-    left: 1.5rem;
-    bottom: 1.5rem;
-    padding: 0.5rem 1rem;
+    top: calc(100% + 8px);
+    gap: 0.5rem;
+    padding: 0.375rem 0.9rem;
     font-size: 0.8125rem;
   }
 }
