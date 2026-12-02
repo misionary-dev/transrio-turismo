@@ -6,6 +6,7 @@ import { media } from "@/lib/media";
 import { CampaignHeaderMarks } from "@/components/Campaigns";
 import { MobileMenuButton } from "@/components/menu/MobileMenuButton";
 import { MobileMenuSlot } from "@/components/menu/MobileMenuSlot";
+import { NavidadBadge } from "@/components/navidad/DecorativosNavidad";
 import {
   ADDRESS,
   ADDRESS_MAPS_URL,
@@ -91,6 +92,8 @@ export function SiteHeader({ campaigns }: { campaigns: string }) {
 
           <MobileMenuButton />
         </nav>
+
+        <NavidadBadge />
 
         <MobileMenuSlot links={NAV_LINKS} wa={wa} />
       </header>
