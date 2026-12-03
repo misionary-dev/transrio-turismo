@@ -90,9 +90,31 @@ body {
   }
 
   [data-hero-title],
-  [data-hero-subtitle] {
+  [data-hero-subtitle],
+  .tr-holiday-sparkle {
     animation: none;
   }
+
+  .tr-holiday-sparkle {
+    opacity: 0.45;
+  }
+}
+
+@keyframes tr-holiday-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.tr-holiday-sparkle {
+  animation: tr-holiday-twinkle 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Misma entrada que el gsap.from del hero, sin el chunk de GSAP. */

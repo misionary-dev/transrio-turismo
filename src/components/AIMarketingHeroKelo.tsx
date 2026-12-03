@@ -13,11 +13,13 @@ const HERO_IMG_ALT =
 interface AIMarketingHeroKeloProps {
   className?: string;
   badge?: ReactNode;
+  atmosphere?: ReactNode;
 }
 
 export default function AIMarketingHeroKelo({
   className,
   badge,
+  atmosphere,
 }: AIMarketingHeroKeloProps) {
   return (
     <div
@@ -46,6 +48,8 @@ export default function AIMarketingHeroKelo({
             "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.72) 100%)",
         }}
       />
+
+      {atmosphere}
 
       <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-12 pt-28 text-center sm:px-6 md:pb-10 md:pt-24">
         {badge ? <div className="mb-4 w-full">{badge}</div> : null}
