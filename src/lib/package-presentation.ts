@@ -46,6 +46,27 @@ export function getDurationLabel(pkg: PackageDetail): string {
   return "";
 }
 
+/**
+ * Noches del paquete, derivadas de la misma duración que muestra la card
+ * ("10 días / 7 noches" → 7). null si no se puede determinar.
+ */
+export function getNights(pkg: PackageDetail): number | null {
+  const match = getDurationLabel(pkg).match(/(\d+)\s*noches/i);
+  return match ? Number(match[1]) : null;
+}
+
+/**
+ * Valor del filtro Destino de /paquetes: slug sin acentos, en minúsculas.
+ * Los paquetes del mismo destino comparten prefijo (gramado-canela y
+ * gramado-canela-semana-santa), así que alcanza con comparar el comienzo.
+ */
+export function getDestinationKey(pkg: PackageDetail): string {
+  return pkg.slug
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 /** Temporada (hemisferio sur) según el mes de la primera fecha de salida. */
 export function getSeason(pkg: PackageDetail): Season | null {
   const first = pkg.fechas[0];
@@ -75,7 +96,9 @@ export function getPriceValue(pkg: PackageDetail): number | null {
 }
 
 /** Atributos explícitos para select_item. El listener no infiere el clic por el texto. */
-export function selectItemAnalytics(pkg: PackageDetail): Record<string, string> {
+export function selectItemAnalytics(
+  pkg: PackageDetail,
+): Record<string, string> {
   const price = getPriceValue(pkg);
   const attrs: Record<string, string> = {
     "data-analytics": "select_item",

@@ -1,9 +1,17 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useMemo, useState } from "react";
-import { PackagesPageFilters, type FilterState } from "@/components/PackagesPageFilters";
+import {
+  PackagesPageFilters,
+  type FilterState,
+} from "@/components/PackagesPageFilters";
 import { PackageCardCarousel } from "@/components/packages/PackageCardCarousel";
 import { packageDetails } from "@/data/package-details";
+import {
+  getDestinationKey,
+  getNights,
+  getSeason,
+} from "@/lib/package-presentation";
 
 const EMPTY_FILTERS: FilterState = {
   destino: [],
@@ -34,7 +42,10 @@ export function PackagesPageClient() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
           <div className="lg:col-span-1">
-            <PackagesPageFilters filters={filters} onFilterChange={setFilters} />
+            <PackagesPageFilters
+              filters={filters}
+              onFilterChange={setFilters}
+            />
           </div>
           <div className="lg:col-span-4">
             <PackageResults filters={deferredFilters} onClear={clearFilters} />
@@ -62,38 +73,26 @@ const PackageResults = memo(function PackageResults({
       if (!hasActiveFilters) return true;
 
       if (filters.destino.length > 0) {
-        const packageDestino = pkg.slug.toLowerCase();
-        const matches = filters.destino.some((d) =>
-          packageDestino.includes(d.toLowerCase()),
-        );
+        const key = getDestinationKey(pkg);
+        const matches = filters.destino.some((d) => {
+          const value = d.toLowerCase();
+          return key === value || key.startsWith(`${value}-`);
+        });
         if (!matches) return false;
       }
 
       if (filters.duracion.length > 0) {
-        const durationMatch = filters.duracion.some((d) => {
-          if (d === "7-noches") return pkg.destino.includes("7 noches");
-          if (d === "10-noches") return pkg.destino.includes("10 días");
-          if (d === "4-noches") return pkg.destino.includes("4 noches");
-          if (d === "5-noches") return pkg.destino.includes("5 noches");
-          return false;
-        });
+        const nights = getNights(pkg);
+        const durationMatch =
+          nights != null && filters.duracion.includes(`${nights}-noches`);
         if (!durationMatch) return false;
       }
 
       if (filters.temporada.length > 0) {
-        const slugLower = pkg.slug.toLowerCase();
-        const temporadaMatch = filters.temporada.some((t) => {
-          if (t === "verano")
-            return [
-              "gramado",
-              "camboriu",
-              "torres",
-              "capao",
-              "florianopolis",
-            ].some((d) => slugLower.includes(d));
-          if (t === "otono") return slugLower.includes("semana-santa");
-          return false;
-        });
+        const season = getSeason(pkg);
+        const seasonKey = season === "Otoño" ? "otono" : season?.toLowerCase();
+        const temporadaMatch =
+          seasonKey != null && filters.temporada.includes(seasonKey);
         if (!temporadaMatch) return false;
       }
 
