@@ -1,11 +1,11 @@
 {
-  "id": "halloween-2026",
-  "start": "2026-10-24T00:00:00-03:00",
-  "end": "2026-11-02T00:00:00-03:00",
-  "title": "Halloween",
-  "text": "Que el único miedo sea quedarte sin paquete.",
-  "cta": "Reservá tu lugar",
-  "href": "/paquetes",
-  "image": "/destinos/camboriu-skyline.jpg",
-  "imageAlt": "Atardecer en Camboriú, paquete de Transrio desde Posadas"
+  "id": "termas-romanas-semana-santa-2027",
+  "start": "2026-12-10T00:00:00-03:00",
+  "end": "2027-03-25T00:00:00-03:00",
+  "title": "Semana Santa 2027",
+  "text": "¿Con quién te irías a las termas esta Semana Santa?",
+  "cta": "Conocé el paquete",
+  "href": "/paquetes/termas-romanas",
+  "image": "/destinos/termas-piscina.jpg",
+  "imageAlt": "Piscina de Termas Romanas, paquete de Transrio para Semana Santa 2027"
 }
